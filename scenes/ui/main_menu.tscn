@@ -1,0 +1,250 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu_script"]
+[ext_resource type="Texture2D" path="res://assets/environment/reef_backdrop.png" id="2_backdrop"]
+[ext_resource type="Shader" path="res://assets/shaders/far_backdrop_blur.gdshader" id="3_far_shader"]
+[ext_resource type="Shader" path="res://assets/shaders/sun_rays.gdshader" id="4_rays_shader"]
+[ext_resource type="Shader" path="res://assets/shaders/water_surface.gdshader" id="5_water_shader"]
+[ext_resource type="PackedScene" path="res://scenes/ui/story_select.tscn" id="6_story_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="7_settings_scene"]
+[ext_resource type="Theme" path="res://assets/themes/ocean_theme.tres" id="8_ocean_theme"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_far_backdrop"]
+shader = ExtResource("3_far_shader")
+shader_parameter/blur_radius = 2.6
+shader_parameter/water_tint_top = Color(0.055, 0.31, 0.45, 1)
+shader_parameter/water_tint_bottom = Color(0.014, 0.075, 0.135, 1)
+shader_parameter/tint_strength = 0.54
+shader_parameter/shimmer_strength = 0.0018
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sun_rays"]
+shader = ExtResource("4_rays_shader")
+shader_parameter/ray_intensity = 0.14
+shader_parameter/ray_speed = 0.14
+shader_parameter/ray_angle = 0.26
+shader_parameter/ray_spread = 0.44
+shader_parameter/ray_color = Color(0.42, 0.84, 0.88, 1)
+shader_parameter/fade_depth = 0.86
+shader_parameter/phase_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water_surface"]
+shader = ExtResource("5_water_shader")
+shader_parameter/wave_speed = 1.0
+shader_parameter/intensity = 0.84
+
+[sub_resource type="Gradient" id="Gradient_abyss_left"]
+offsets = PackedFloat32Array(0, 0.36, 0.72, 1)
+colors = PackedColorArray(0.015686, 0.070588, 0.121569, 0.82, 0.015686, 0.070588, 0.121569, 0.54, 0.015686, 0.070588, 0.121569, 0.14, 0.015686, 0.070588, 0.121569, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_abyss_left"]
+gradient = SubResource("Gradient_abyss_left")
+width = 512
+height = 16
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(0.75, 0.5)
+
+[sub_resource type="SystemFont" id="SystemFont_hero_title"]
+font_names = PackedStringArray("Segoe UI", "Montserrat", "Trebuchet MS", "Arial")
+font_weight = 800
+subpixel_positioning = 1
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_ocean_theme")
+script = ExtResource("1_menu_script")
+
+[node name="BackdropRect" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_far_backdrop")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_backdrop")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SunRaysRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_sun_rays")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AmbientWorld" type="Node2D" parent="."]
+
+[node name="WaterSurfaceRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_water_surface")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -18.0
+offset_bottom = 112.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="LeftAbyssGradient" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_abyss_left")
+expand_mode = 1
+
+[node name="LeftHeroMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_right = 0.52
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 40
+
+[node name="HeroVBox" type="VBoxContainer" parent="LeftHeroMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="EyebrowLabel" type="Label" parent="LeftHeroMargin/HeroVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 0.92)
+theme_override_font_sizes/font_size = 12
+text = "EVOLUCIÓN SUBMARINA  •  ARRECIFE VIVO"
+
+[node name="TitleLabel" type="Label" parent="LeftHeroMargin/HeroVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.941176, 0.976471, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.015686, 0.070588, 0.121569, 0.9)
+theme_override_colors/font_outline_color = Color(0.219608, 0.741176, 0.972549, 0.34)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_hero_title")
+theme_override_font_sizes/font_size = 72
+text = "PECES"
+
+[node name="SubtitleLabel" type="Label" parent="LeftHeroMargin/HeroVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.580392, 0.823529, 0.921569, 0.96)
+theme_override_font_sizes/font_size = 16
+text = "Sobreviví, crecé y evolucioná en el arrecife"
+
+[node name="AccentRule" type="ColorRect" parent="LeftHeroMargin/HeroVBox"]
+custom_minimum_size = Vector2(132, 2)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0.219608, 0.741176, 0.972549, 0.78)
+
+[node name="ButtonsSpacer" type="Control" parent="LeftHeroMargin/HeroVBox"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="LeftHeroMargin/HeroVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="StorySlot" type="Control" parent="LeftHeroMargin/HeroVBox/ButtonsVBox"]
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="StoryButton" type="Button" parent="LeftHeroMargin/HeroVBox/ButtonsVBox/StorySlot"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 316.0
+offset_bottom = 56.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "Historia"
+alignment = 0
+
+[node name="SettingsSlot" type="Control" parent="LeftHeroMargin/HeroVBox/ButtonsVBox"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="SettingsButton" type="Button" parent="LeftHeroMargin/HeroVBox/ButtonsVBox/SettingsSlot"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 296.0
+offset_bottom = 50.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Ajustes"
+alignment = 0
+
+[node name="QuitSlot" type="Control" parent="LeftHeroMargin/HeroVBox/ButtonsVBox"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="QuitButton" type="Button" parent="LeftHeroMargin/HeroVBox/ButtonsVBox/QuitSlot"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 296.0
+offset_bottom = 50.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Salir"
+alignment = 0
+
+[node name="SubViewDimmer" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015686, 0.070588, 0.121569, 0.56)
+
+[node name="OverlayCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StorySelect" parent="OverlayCenter" instance=ExtResource("6_story_scene")]
+visible = false
+layout_mode = 2
+
+[node name="SettingsPanel" parent="OverlayCenter" instance=ExtResource("7_settings_scene")]
+visible = false
+layout_mode = 2

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LevelSpeciesData" load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_species_data.gd" id="1_level_script"]
+[ext_resource type="Script" path="res://scripts/resources/fish_morph_data.gd" id="2_morph_script"]
+[ext_resource type="Script" path="res://scripts/resources/prey_data.gd" id="3_prey_script"]
+[ext_resource type="Script" path="res://scripts/resources/predator_data.gd" id="4_pred_script"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_classic.tres" id="5_m01"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_onyx.tres" id="6_m02"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_black_ocellaris.tres" id="7_m03"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_mocha_storm.tres" id="8_m04"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_black_storm.tres" id="9_m05"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_red_frostbite.tres" id="10_m06"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_black_phantom.tres" id="11_m07"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_platinum_maroon.tres" id="12_m08"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_lightning_maroon.tres" id="13_m09"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_black_ice.tres" id="14_m10"]
+[ext_resource type="Resource" path="res://resources/prey/prey_copepod.tres" id="15_p01"]
+[ext_resource type="Resource" path="res://resources/prey/prey_artemia.tres" id="16_p02"]
+[ext_resource type="Resource" path="res://resources/prey/prey_mysis.tres" id="17_p03"]
+[ext_resource type="Resource" path="res://resources/prey/prey_goby.tres" id="18_p04"]
+[ext_resource type="Resource" path="res://resources/prey/prey_damselfish.tres" id="19_p05"]
+[ext_resource type="Resource" path="res://resources/predators/predator_lionfish.tres" id="20_d01"]
+[ext_resource type="Resource" path="res://resources/predators/predator_mero.tres" id="21_d02"]
+[ext_resource type="Resource" path="res://resources/predators/predator_napoleon.tres" id="22_d03"]
+[ext_resource type="Resource" path="res://resources/predators/predator_blacktip_shark.tres" id="23_d04"]
+
+[resource]
+script = ExtResource("1_level_script")
+species_name = "Pez Payaso"
+starting_morph = ExtResource("5_m01")
+all_morphs = Array[ExtResource("2_morph_script")]([ExtResource("5_m01"), ExtResource("6_m02"), ExtResource("7_m03"), ExtResource("8_m04"), ExtResource("9_m05"), ExtResource("10_m06"), ExtResource("11_m07"), ExtResource("12_m08"), ExtResource("13_m09"), ExtResource("14_m10")])
+evolution_thresholds = Array[int]([60, 140, 240, 370, 530, 720, 950, 1220, 1550])
+prey_species = Array[ExtResource("3_prey_script")]([ExtResource("15_p01"), ExtResource("16_p02"), ExtResource("17_p03"), ExtResource("18_p04"), ExtResource("19_p05")])
+predator_species = Array[ExtResource("4_pred_script")]([ExtResource("20_d01"), ExtResource("21_d02"), ExtResource("22_d03"), ExtResource("23_d04")])

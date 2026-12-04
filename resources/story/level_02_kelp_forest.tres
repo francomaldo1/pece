@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"kelp_forest"
+level_number = 2
+title = "Bosque de Kelp"
+description = "Navegá entre bosques dorados de algas gigantes mientras acechan nuevos cazadores entre las sombras."
+scene_path = ""
+unlocked = false
+accent_color = Color(0.32, 0.78, 0.56, 1.0)
+depth_range = "30m – 90m"
+playable_species = "Por descubrir"
+biome_trait = "Algas densas · Emboscadas"
+predators = PackedStringArray("???")
+difficulty = 2
+map_anchor = Vector2(0.52, 0.50)

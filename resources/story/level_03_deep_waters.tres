@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"deep_waters"
+level_number = 3
+title = "Aguas Profundas"
+description = "Descendé hacia la zona crepuscular y enfrentá a los grandes depredadores abisales."
+scene_path = ""
+unlocked = false
+accent_color = Color(0.46, 0.56, 0.94, 1.0)
+depth_range = "200m+"
+playable_species = "Por descubrir"
+biome_trait = "Oscuridad abisal · Bioluminiscencia"
+predators = PackedStringArray("???")
+difficulty = 3
+map_anchor = Vector2(0.78, 0.78)

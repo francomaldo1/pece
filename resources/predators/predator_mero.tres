@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="PredatorData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/predator_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/predators/mero.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/predators/mero_normal.png" id="2_tex_norm"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2_tex"]
+diffuse_texture = ExtResource("2_tex")
+normal_texture = ExtResource("2_tex_norm")
+specular_color = Color(0.32, 0.40, 0.44, 1)
+specular_shininess = 0.36
+
+[resource]
+script = ExtResource("1_script")
+predator_id = &"mero"
+display_name = "Mero de Arrecife"
+texture = SubResource("CanvasTexture_2_tex")
+texture_faces_left = true
+visual_scale = 0.36
+collision_radius = 46.0
+patrol_speed = 135.0
+lunge_speed = 460.0
+detection_radius = 430.0
+telegraph_duration = 0.38
+lunge_duration = 0.52
+lunge_cooldown = 1.85
+min_depth_ratio = 0.18
+max_depth_ratio = 0.9
+behavior = "grouper_ambush"
+swim_amplitude = 0.028
+swim_speed = 5.8
+turn_duration = 0.38
+use_3d_model = true
+model_3d_path = "res://assets/models/mero.glb"
+texture_mode_3d = 2
+target_visual_width_3d = 216.0
+viewport_size_3d = Vector2i(512, 512)
+swim_amplitude_3d = 0.14
+swim_frequency_3d = 4.5
+fin_amplitude_3d = 0.02
+turn_bend_3d = 0.34
+skin_roughness_3d = 0.85

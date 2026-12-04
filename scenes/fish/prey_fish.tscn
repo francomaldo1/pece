@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/prey_fish.gd" id="1_prey_script"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_prey"]
+size = Vector2(128, 72)
+subdivide_width = 18
+subdivide_depth = 4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_prey"]
+radius = 14.0
+
+[node name="PreyFish" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_prey_script")
+
+[node name="VisualPivot" type="Node2D" parent="."]
+
+[node name="FishMesh" type="MeshInstance2D" parent="VisualPivot"]
+scale = Vector2(0.4, -0.4)
+mesh = SubResource("QuadMesh_prey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_prey")

@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="PredatorData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/predator_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/predators/lionfish.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/predators/lionfish_normal.png" id="2_tex_norm"]
+[ext_resource type="Texture2D" path="res://assets/predators/lionfish_02.png" id="3_v2"]
+[ext_resource type="Texture2D" path="res://assets/predators/lionfish_02_normal.png" id="3_v2_norm"]
+[ext_resource type="Texture2D" path="res://assets/predators/lionfish_03.png" id="4_v3"]
+[ext_resource type="Texture2D" path="res://assets/predators/lionfish_03_normal.png" id="4_v3_norm"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2_tex"]
+diffuse_texture = ExtResource("2_tex")
+normal_texture = ExtResource("2_tex_norm")
+specular_color = Color(0.32, 0.40, 0.44, 1)
+specular_shininess = 0.36
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_3_v2"]
+diffuse_texture = ExtResource("3_v2")
+normal_texture = ExtResource("3_v2_norm")
+specular_color = Color(0.32, 0.40, 0.44, 1)
+specular_shininess = 0.36
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_4_v3"]
+diffuse_texture = ExtResource("4_v3")
+normal_texture = ExtResource("4_v3_norm")
+specular_color = Color(0.32, 0.40, 0.44, 1)
+specular_shininess = 0.36
+
+[resource]
+script = ExtResource("1_script")
+predator_id = &"lionfish"
+display_name = "Pez León"
+texture = SubResource("CanvasTexture_2_tex")
+variant_textures = Array[Texture2D]([SubResource("CanvasTexture_3_v2"), SubResource("CanvasTexture_4_v3")])
+texture_faces_left = true
+visual_scale = 0.34
+collision_radius = 44.0
+patrol_speed = 138.0
+lunge_speed = 190.0
+detection_radius = 290.0
+telegraph_duration = 0.4
+lunge_duration = 0.3
+lunge_cooldown = 3.0
+min_depth_ratio = 0.14
+max_depth_ratio = 0.84
+behavior = "lionfish_patrol"
+swim_amplitude = 0.028
+swim_speed = 5.4
+turn_duration = 0.42
+use_3d_model = true
+model_3d_path = "res://assets/models/lionfish.glb"
+variant_model_3d_paths = Array[String](["res://assets/models/lionfish_02.glb", "res://assets/models/lionfish_03.glb"])
+texture_mode_3d = 2
+target_visual_width_3d = 218.0
+viewport_size_3d = Vector2i(512, 512)
+swim_amplitude_3d = 0.095
+swim_frequency_3d = 4.0
+fin_amplitude_3d = 0.036
+turn_bend_3d = 0.24
+skin_roughness_3d = 0.85

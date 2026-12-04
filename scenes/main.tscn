@@ -1,0 +1,53 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main_script"]
+[ext_resource type="Resource" path="res://resources/levels/level_01_clownfish.tres" id="2_level_data"]
+[ext_resource type="Script" path="res://scripts/environment/reef_environment.gd" id="3_reef_env"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player_scene"]
+[ext_resource type="Script" path="res://scripts/fish/fish_spawner.gd" id="5_spawner_script"]
+[ext_resource type="PackedScene" path="res://scenes/fish/prey_fish.tscn" id="6_prey_scene"]
+[ext_resource type="PackedScene" path="res://scenes/fish/predator_fish.tscn" id="7_pred_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8_hud_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause_menu"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main_script")
+level_data = ExtResource("2_level_data")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.82, 0.87, 0.92, 1)
+
+[node name="SunDirectionalLight2D" type="DirectionalLight2D" parent="."]
+rotation = -0.28
+color = Color(1, 0.97, 0.92, 1)
+energy = 0.3
+height = 0.52
+range_z_min = -15
+range_z_max = 16
+range_layer_min = 0
+range_layer_max = 0
+
+[node name="ReefEnvironment" type="Node2D" parent="."]
+script = ExtResource("3_reef_env")
+
+[node name="FishSpawner" type="Node2D" parent="."]
+script = ExtResource("5_spawner_script")
+prey_scene = ExtResource("6_prey_scene")
+predator_scene = ExtResource("7_pred_scene")
+level_data = ExtResource("2_level_data")
+
+[node name="Player" parent="." instance=ExtResource("4_player_scene")]
+position = Vector2(1200, 700)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 1400
+position_smoothing_enabled = true
+position_smoothing_speed = 6.5
+
+[node name="HUD" parent="." instance=ExtResource("8_hud_scene")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("9_pause_menu")]

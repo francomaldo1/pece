@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player_script"]
+[ext_resource type="PackedScene" path="res://scenes/fish/fish_3d_viewport.tscn" id="2_fish_3d_viewport"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_fish"]
+size = Vector2(546, 301)
+subdivide_width = 24
+subdivide_depth = 4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eat"]
+radius = 30.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_player_script")
+
+[node name="VisualPivot" type="Node2D" parent="."]
+
+[node name="FishMesh" type="MeshInstance2D" parent="VisualPivot"]
+scale = Vector2(0.16, -0.16)
+mesh = SubResource("QuadMesh_fish")
+
+[node name="Fish3DViewport" parent="VisualPivot" instance=ExtResource("2_fish_3d_viewport")]
+
+[node name="DashBubbles" type="GPUParticles2D" parent="VisualPivot"]
+position = Vector2(44, 0)
+emitting = false
+amount = 22
+lifetime = 0.55
+
+[node name="TurnBubbles" type="GPUParticles2D" parent="VisualPivot"]
+position = Vector2(36, 0)
+emitting = false
+amount = 3
+lifetime = 0.62
+one_shot = true
+explosiveness = 0.85
+
+[node name="BiteParticles" type="GPUParticles2D" parent="VisualPivot"]
+emitting = false
+amount = 14
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="EatArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EatArea"]
+shape = SubResource("CircleShape2D_eat")

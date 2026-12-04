@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="PredatorData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/predator_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/predators/napoleon.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/predators/napoleon_normal.png" id="2_tex_norm"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2_tex"]
+diffuse_texture = ExtResource("2_tex")
+normal_texture = ExtResource("2_tex_norm")
+specular_color = Color(0.32, 0.40, 0.44, 1)
+specular_shininess = 0.36
+
+[resource]
+script = ExtResource("1_script")
+predator_id = &"napoleon"
+display_name = "Pez Napoleón"
+texture = SubResource("CanvasTexture_2_tex")
+variant_textures = Array[Texture2D]([SubResource("CanvasTexture_2_tex")])
+texture_faces_left = true
+visual_scale = 0.56
+collision_radius = 60.0
+patrol_speed = 76.0
+lunge_speed = 76.0
+detection_radius = 0.0
+telegraph_duration = 0.0
+lunge_duration = 0.0
+lunge_cooldown = 0.0
+min_depth_ratio = 0.48
+max_depth_ratio = 0.84
+behavior = "napoleon_cruise"
+swim_amplitude = 0.036
+swim_speed = 2.6
+swim_frequency = 3.4
+turn_duration = 0.55
+min_player_stage = 3
+is_event_predator = false
+use_capsule_hitbox = true
+hitbox_radius = 58.0
+hitbox_length = 228.0
+hitbox_offset = Vector2(-14.0, 2.0)
+use_3d_model = true
+model_3d_path = "res://assets/models/napoleon.glb"
+texture_mode_3d = 2
+target_visual_width_3d = 352.0
+viewport_size_3d = Vector2i(512, 512)
+swim_amplitude_3d = 0.16
+swim_frequency_3d = 3.4
+fin_amplitude_3d = 0.022
+turn_bend_3d = 0.30
+skin_roughness_3d = 0.85

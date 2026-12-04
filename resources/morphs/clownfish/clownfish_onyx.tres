@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FishMorphData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fish_morph_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://resources/morphs/clownfish/clownfish_black_ocellaris.tres" id="3_next"]
+[ext_resource type="Texture2D" path="res://assets/fish/clownfish/clownfish_09.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/fish/clownfish/clownfish_09_normal.png" id="2_tex_norm"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2_tex"]
+diffuse_texture = ExtResource("2_tex")
+normal_texture = ExtResource("2_tex_norm")
+specular_color = Color(0.32, 0.40, 0.44, 1)
+specular_shininess = 0.36
+
+[resource]
+script = ExtResource("1_script")
+morph_id = &"clownfish_onyx"
+display_name = "Onyx Dorado"
+texture = SubResource("CanvasTexture_2_tex")
+stage = 2
+scale_multiplier = 0.96
+speed_multiplier = 1.03
+dash_multiplier = 1.04
+diet_affinity = &"classic"
+rarity = 0
+next_morphs = Array[ExtResource("1_script")]([ExtResource("3_next")])

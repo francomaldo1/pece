@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="PredatorData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/predator_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/predators/blacktip_shark.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/predators/blacktip_shark_normal.png" id="2_tex_norm"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2_tex"]
+diffuse_texture = ExtResource("2_tex")
+normal_texture = ExtResource("2_tex_norm")
+specular_color = Color(0.32, 0.40, 0.44, 1)
+specular_shininess = 0.36
+
+[resource]
+script = ExtResource("1_script")
+predator_id = &"blacktip_shark"
+display_name = "Tiburón de Puntas Negras"
+texture = SubResource("CanvasTexture_2_tex")
+variant_textures = Array[Texture2D]([SubResource("CanvasTexture_2_tex")])
+texture_faces_left = true
+visual_scale = 0.80
+collision_radius = 40.0
+patrol_speed = 360.0
+lunge_speed = 540.0
+detection_radius = 540.0
+telegraph_duration = 0.0
+lunge_duration = 0.0
+lunge_cooldown = 0.0
+min_depth_ratio = 0.16
+max_depth_ratio = 0.68
+behavior = "shark_pass"
+swim_amplitude = 0.025
+swim_speed = 8.4
+swim_frequency = 7.2
+turn_duration = 0.46
+min_player_stage = 4
+is_event_predator = true
+use_capsule_hitbox = true
+hitbox_radius = 30.0
+hitbox_length = 290.0
+hitbox_offset = Vector2(-22.0, 4.0)
+use_3d_model = true
+model_3d_path = "res://assets/models/blacktip_shark.glb"
+texture_mode_3d = 2
+target_visual_width_3d = 418.0
+viewport_size_3d = Vector2i(512, 512)
+swim_amplitude_3d = 0.15
+swim_frequency_3d = 4.6
+fin_amplitude_3d = 0.014
+turn_bend_3d = 0.36
+skin_roughness_3d = 0.85
+png_uv_scale_3d = Vector2(0.97, 0.86)
+png_uv_offset_3d = Vector2(0.03, -0.06)

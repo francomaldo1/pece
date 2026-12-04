@@ -1,0 +1,323 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/story_select.gd" id="1_story_script"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="2_level_script"]
+[ext_resource type="Resource" path="res://resources/story/level_01_coral_reef.tres" id="3_lv1"]
+[ext_resource type="Resource" path="res://resources/story/level_02_kelp_forest.tres" id="4_lv2"]
+[ext_resource type="Resource" path="res://resources/story/level_03_deep_waters.tres" id="5_lv3"]
+[ext_resource type="Theme" path="res://assets/themes/ocean_theme.tres" id="6_ocean_theme"]
+[ext_resource type="Script" path="res://scripts/ui/ocean_map_canvas.gd" id="7_map_canvas_script"]
+
+[node name="StorySelect" type="PanelContainer"]
+custom_minimum_size = Vector2(1140, 650)
+theme = ExtResource("6_ocean_theme")
+script = ExtResource("1_story_script")
+levels = Array[ExtResource("2_level_script")]([ExtResource("3_lv1"), ExtResource("4_lv2"), ExtResource("5_lv3")])
+
+[node name="MainVBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="MainVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderTitles" type="VBoxContainer" parent="MainVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="MainVBox/HeaderRow/HeaderTitles"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "MODO HISTORIA"
+
+[node name="SubtitleLabel" type="Label" parent="MainVBox/HeaderRow/HeaderTitles"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Explorá la carta batimétrica y elegí un bioma del océano"
+
+[node name="HeaderTagLabel" type="Label" parent="MainVBox/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "SECTOR ARRECIFE  ·  0m – 300m+"
+vertical_alignment = 1
+
+[node name="ContentSplit" type="HBoxContainer" parent="MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="MapPanel" type="PanelContainer" parent="MainVBox/ContentSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.48
+mouse_filter = 2
+
+[node name="MapArea" type="Control" parent="MainVBox/ContentSplit/MapPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="MapCanvas" type="Control" parent="MainVBox/ContentSplit/MapPanel/MapArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_map_canvas_script")
+
+[node name="MapNodesLayer" type="Control" parent="MainVBox/ContentSplit/MapPanel/MapArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InspectorPanel" type="PanelContainer" parent="MainVBox/ContentSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+mouse_filter = 2
+
+[node name="InspectorContent" type="VBoxContainer" parent="MainVBox/ContentSplit/InspectorPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TopBadgeRow" type="HBoxContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="LevelNumBadge" type="PanelContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TopBadgeRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LevelNumLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TopBadgeRow/LevelNumBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "NIVEL 1"
+
+[node name="BadgeSpacer" type="Control" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TopBadgeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="StatusBadge" type="PanelContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TopBadgeRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TopBadgeRow/StatusBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "DISPONIBLE"
+
+[node name="HeroRow" type="HBoxContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="PreviewFrame" type="PanelContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/HeroRow"]
+custom_minimum_size = Vector2(92, 68)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PreviewTexture" type="TextureRect" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/HeroRow/PreviewFrame"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="HeroTitleVBox" type="VBoxContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/HeroRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="LevelTitleLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/HeroRow/HeroTitleVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "Arrecife de Coral"
+autowrap_mode = 3
+
+[node name="LevelDepthTag" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/HeroRow/HeroTitleVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Profundidad · 5m – 25m"
+
+[node name="DescriptionLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Comenzá como un pez payaso juvenil, alimentate en el arrecife y evolucioná a través de 10 morfos esquivando depredadores."
+autowrap_mode = 3
+
+[node name="Divider" type="ColorRect" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.219608, 0.741176, 0.972549, 0.28)
+
+[node name="TraitsHeaderLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "CARACTERÍSTICAS"
+
+[node name="TraitsPanel" type="PanelContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TraitsGrid" type="GridContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 7
+columns = 2
+
+[node name="DepthKeyLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Profundidad"
+
+[node name="DepthValueLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "5m – 25m"
+
+[node name="SpeciesKeyLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Especie"
+
+[node name="SpeciesValueLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Pez Payaso (10 morfos)"
+autowrap_mode = 3
+
+[node name="BiomeKeyLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Bioma"
+
+[node name="BiomeValueLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Aguas claras · Corrientes suaves"
+autowrap_mode = 3
+
+[node name="DifficultyKeyLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Dificultad"
+
+[node name="DifficultyRow" type="HBoxContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="DiffBar1" type="Panel" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid/DifficultyRow"]
+custom_minimum_size = Vector2(26, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="DiffBar2" type="Panel" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid/DifficultyRow"]
+custom_minimum_size = Vector2(26, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="DiffBar3" type="Panel" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid/DifficultyRow"]
+custom_minimum_size = Vector2(26, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="DifficultyTextLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent/TraitsPanel/TraitsGrid/DifficultyRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "Baja"
+
+[node name="PredatorsHeaderLabel" type="Label" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "DEPREDADORES"
+
+[node name="PredatorsFlow" type="HFlowContainer" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="BottomSpacer" type="Control" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PlayButton" type="Button" parent="MainVBox/ContentSplit/InspectorPanel/InspectorContent"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "Jugar"
+
+[node name="FooterRow" type="HBoxContainer" parent="MainVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="MainVBox/FooterRow"]
+custom_minimum_size = Vector2(256, 44)
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Volver al Menú Principal"
+
+[node name="FooterHintLabel" type="Label" parent="MainVBox/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "Seleccioná un nodo del mapa para inspeccionar el bioma  ·  Esc para volver"
+horizontal_alignment = 2
+vertical_alignment = 1

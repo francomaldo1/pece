@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/predator_fish.gd" id="1_pred_script"]
+[ext_resource type="PackedScene" path="res://scenes/fish/fish_3d_viewport.tscn" id="2_fish_3d_viewport"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_pred"]
+size = Vector2(598, 231)
+subdivide_width = 24
+subdivide_depth = 4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pred"]
+radius = 44.0
+
+[node name="PredatorFish" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_pred_script")
+
+[node name="VisualPivot" type="Node2D" parent="."]
+
+[node name="FishMesh" type="MeshInstance2D" parent="VisualPivot"]
+visible = false
+scale = Vector2(0.35, -0.35)
+mesh = SubResource("QuadMesh_pred")
+
+[node name="Fish3DViewport" parent="VisualPivot" instance=ExtResource("2_fish_3d_viewport")]
+auto_load_on_ready = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pred")
+
+[node name="WarningIndicator" type="Label" parent="."]
+visible = false
+offset_left = -22.0
+offset_top = -92.0
+offset_right = 22.0
+offset_bottom = -46.0
+theme_override_font_sizes/font_size = 32
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="PreyData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/prey_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/prey/damisela/damisela_01.png" id="2_tex01"]
+[ext_resource type="Texture2D" path="res://assets/prey/damisela/damisela_01_normal.png" id="2_tex01_norm"]
+[ext_resource type="Texture2D" path="res://assets/prey/damisela/damisela_02.png" id="3_tex02"]
+[ext_resource type="Texture2D" path="res://assets/prey/damisela/damisela_02_normal.png" id="3_tex02_norm"]
+[ext_resource type="Texture2D" path="res://assets/prey/damisela/damisela_03.png" id="4_tex03"]
+[ext_resource type="Texture2D" path="res://assets/prey/damisela/damisela_03_normal.png" id="4_tex03_norm"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2_tex01"]
+diffuse_texture = ExtResource("2_tex01")
+normal_texture = ExtResource("2_tex01_norm")
+specular_color = Color(0.26, 0.34, 0.38, 1)
+specular_shininess = 0.34
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_3_tex02"]
+diffuse_texture = ExtResource("3_tex02")
+normal_texture = ExtResource("3_tex02_norm")
+specular_color = Color(0.26, 0.34, 0.38, 1)
+specular_shininess = 0.34
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_4_tex03"]
+diffuse_texture = ExtResource("4_tex03")
+normal_texture = ExtResource("4_tex03_norm")
+specular_color = Color(0.26, 0.34, 0.38, 1)
+specular_shininess = 0.34
+
+[resource]
+script = ExtResource("1_script")
+prey_id = &"damselfish"
+prey_name = "Damisela chica"
+texture = SubResource("CanvasTexture_2_tex01")
+variant_textures = Array[Texture2D]([SubResource("CanvasTexture_2_tex01"), SubResource("CanvasTexture_3_tex02"), SubResource("CanvasTexture_4_tex03")])
+texture_faces_left = true
+min_player_stage = 7
+points = 92
+speed = 152.0
+behavior = "school"
+visual_scale = 0.58
+target_visual_width = 104.0
+collision_radius = 24.0

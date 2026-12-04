@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_3d_viewport.gd" id="1_fish_3d_script"]
+
+[sub_resource type="Environment" id="Environment_fish_3d"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.85
+reflected_light_source = 1
+tonemap_mode = 0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="Fish3DViewport" type="Node2D"]
+script = ExtResource("1_fish_3d_script")
+
+[node name="FishSubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+own_world_3d = true
+msaa_3d = 2
+size = Vector2i(384, 384)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment3D" type="WorldEnvironment" parent="FishSubViewport"]
+environment = SubResource("Environment_fish_3d")
+
+[node name="Camera3D" type="Camera3D" parent="FishSubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.990701, 0.136053, 0, -0.136053, 0.990701, 0, 0.68, 4.95)
+projection = 1
+current = true
+size = 2.95
+near = 0.1
+far = 25.0
+
+[node name="SunLight3D" type="DirectionalLight3D" parent="FishSubViewport"]
+rotation_degrees = Vector3(-30, 0, 0)
+light_color = Color(1, 1, 1, 1)
+light_energy = 0.5
+shadow_enabled = false
+
+[node name="ModelPivot" type="Node3D" parent="FishSubViewport"]
+
+[node name="ModelRoot" type="Node3D" parent="FishSubViewport/ModelPivot"]
+
+[node name="ViewportSprite" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+texture_filter = 2

@@ -1,0 +1,325 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud_script"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud_script")
+
+[node name="EvolutionFlash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.42, 0.94, 1, 0)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_right = 372.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="TopPanel" type="PanelContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MainRow" type="HBoxContainer" parent="MarginContainer/TopPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PortraitFrame" type="PanelContainer" parent="MarginContainer/TopPanel/MainRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="MorphPortrait" type="TextureRect" parent="MarginContainer/TopPanel/MainRow/PortraitFrame"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="InfoVBox" type="VBoxContainer" parent="MarginContainer/TopPanel/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="HeaderRow" type="HBoxContainer" parent="MarginContainer/TopPanel/MainRow/InfoVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MorphNameLabel" type="Label" parent="MarginContainer/TopPanel/MainRow/InfoVBox/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "Ocellaris Clásico"
+
+[node name="HeaderSpacer" type="Control" parent="MarginContainer/TopPanel/MainRow/InfoVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="HiddenBadge" type="PanelContainer" parent="MarginContainer/TopPanel/MainRow/InfoVBox/HeaderRow"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="HiddenBadgeLabel" type="Label" parent="MarginContainer/TopPanel/MainRow/InfoVBox/HeaderRow/HiddenBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+text = "● Oculto"
+
+[node name="StageBadge" type="PanelContainer" parent="MarginContainer/TopPanel/MainRow/InfoVBox/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="StageBadgeLabel" type="Label" parent="MarginContainer/TopPanel/MainRow/InfoVBox/HeaderRow/StageBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "Etapa 1 / 10"
+
+[node name="EvoHeaderRow" type="HBoxContainer" parent="MarginContainer/TopPanel/MainRow/InfoVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="EvoTitleLabel" type="Label" parent="MarginContainer/TopPanel/MainRow/InfoVBox/EvoHeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+text = "EVOLUCIÓN"
+
+[node name="EvoSpacer" type="Control" parent="MarginContainer/TopPanel/MainRow/InfoVBox/EvoHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/TopPanel/MainRow/InfoVBox/EvoHeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "0 / 60 pts"
+
+[node name="EvolutionBarTrack" type="Panel" parent="MarginContainer/TopPanel/MainRow/InfoVBox"]
+clip_children = 2
+custom_minimum_size = Vector2(252, 10)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="EvolutionBarFill" type="ColorRect" parent="MarginContainer/TopPanel/MainRow/InfoVBox/EvolutionBarTrack"]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_bottom = -1.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DashRow" type="HBoxContainer" parent="MarginContainer/TopPanel/MainRow/InfoVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="DashTitle" type="Label" parent="MarginContainer/TopPanel/MainRow/InfoVBox/DashRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+text = "DASH"
+
+[node name="DashHint" type="Label" parent="MarginContainer/TopPanel/MainRow/InfoVBox/DashRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+text = "[Espacio / Clic]"
+
+[node name="DashBarTrack" type="Panel" parent="MarginContainer/TopPanel/MainRow/InfoVBox/DashRow"]
+clip_children = 2
+custom_minimum_size = Vector2(108, 7)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="DashBarFill" type="ColorRect" parent="MarginContainer/TopPanel/MainRow/InfoVBox/DashRow/DashBarTrack"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PreyRow" type="HBoxContainer" parent="MarginContainer/TopPanel/MainRow/InfoVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="PreyTitleLabel" type="Label" parent="MarginContainer/TopPanel/MainRow/InfoVBox/PreyRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+text = "DIETA"
+vertical_alignment = 1
+
+[node name="PreyIconsContainer" type="HBoxContainer" parent="MarginContainer/TopPanel/MainRow/InfoVBox/PreyRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="EvolutionBannerPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 26.0
+offset_right = 260.0
+offset_bottom = 100.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="EvolutionBanner" type="Label" parent="EvolutionBannerPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+text = "¡Evolución!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SharkAlertPanel" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(236, 0)
+anchors_preset = 4
+anchor_top = 0.44
+anchor_bottom = 0.44
+offset_left = 18.0
+offset_top = -34.0
+offset_right = 254.0
+offset_bottom = 34.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AlertRow" type="HBoxContainer" parent="SharkAlertPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ArrowLeftLabel" type="Label" parent="SharkAlertPanel/AlertRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "◄"
+vertical_alignment = 1
+
+[node name="SharkIcon" type="TextureRect" parent="SharkAlertPanel/AlertRow"]
+custom_minimum_size = Vector2(58, 28)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AlertTextVBox" type="VBoxContainer" parent="SharkAlertPanel/AlertRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="AlertTitleLabel" type="Label" parent="SharkAlertPanel/AlertRow/AlertTextVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "¡TIBURÓN!"
+
+[node name="AlertSubtitleLabel" type="Label" parent="SharkAlertPanel/AlertRow/AlertTextVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "Viene por izquierda"
+
+[node name="ArrowRightLabel" type="Label" parent="SharkAlertPanel/AlertRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "►"
+vertical_alignment = 1
+
+[node name="GameOverOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01, 0.04, 0.08, 0.74)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="GameOverOverlay/CenterContainer"]
+custom_minimum_size = Vector2(440, 240)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="GameOverOverlay/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="GameOverOverlay/CenterContainer/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "¡Game Over!"
+horizontal_alignment = 1
+
+[node name="CauseLabel" type="Label" parent="GameOverOverlay/CenterContainer/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Te atrapó un depredador"
+horizontal_alignment = 1
+
+[node name="FinalStatsLabel" type="Label" parent="GameOverOverlay/CenterContainer/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Morfo alcanzado: Ocellaris Clásico  •  Puntos: 0"
+horizontal_alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="GameOverOverlay/CenterContainer/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="GameOverOverlay/CenterContainer/Panel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Reintentar"
+
+[node name="MainMenuButton" type="Button" parent="GameOverOverlay/CenterContainer/Panel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Menú Principal"
